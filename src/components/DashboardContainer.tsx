@@ -177,7 +177,7 @@ export default function DashboardContainer({
                 : "bg-zinc-800 border border-zinc-700 text-zinc-300 hover:bg-zinc-750"
             }`}
           >
-            {isPaused ? "▶ Resume Feed" : "⏸ Pause Feed"}
+            {isPaused ? "Resume Feed" : "Pause Feed"}
           </button>
         </div>
       </div>
