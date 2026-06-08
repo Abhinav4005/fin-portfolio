@@ -48,11 +48,11 @@ export default function Navbar({ userEmail }: NavbarProps) {
   return (
     <nav className="sticky top-0 z-50 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80 px-6 py-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-black font-extrabold text-lg shadow-md shadow-teal-500/10">
+        <div className="w-8 h-8 rounded-lg bg-linear-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-black font-extrabold text-lg shadow-md shadow-teal-500/10">
           F
         </div>
         <span className="text-xl font-bold tracking-tight text-white">
-          Fin<span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">App</span>
+          Fin<span className="bg-linear-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">App</span>
         </span>
       </div>
 

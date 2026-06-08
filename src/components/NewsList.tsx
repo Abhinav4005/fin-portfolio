@@ -10,7 +10,7 @@ export default function NewsList({ news }: NewsListProps) {
       {news.map((article) => (
         <div
           key={article.id}
-          className="group relative bg-zinc-950/45 border border-zinc-800/80 p-6 rounded-2xl transition-all duration-300 hover:border-zinc-700/80 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/[0.02] flex flex-col justify-between"
+          className="group relative bg-zinc-950/45 border border-zinc-800/80 p-6 rounded-2xl transition-all duration-300 hover:border-zinc-700/80 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/2 flex flex-col justify-between"
         >
           <div>
             <div className="flex items-center justify-between mb-4">

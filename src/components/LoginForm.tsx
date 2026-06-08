@@ -71,11 +71,11 @@ export default function LoginForm() {
   return (
     <div className="w-full max-w-md">
       <div className="relative group">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl blur-md opacity-25 group-hover:opacity-40 transition duration-500"></div>
+        <div className="absolute -inset-0.5 bg-linear-to-r from-emerald-500 to-teal-500 rounded-2xl blur-md opacity-25 group-hover:opacity-40 transition duration-500"></div>
 
         <div className="relative bg-zinc-950/85 border border-zinc-800/80 rounded-2xl p-8 shadow-2xl backdrop-blur-xl">
           <div className="mb-8 text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
+            <h2 className="text-3xl font-extrabold tracking-tight bg-linear-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
               Welcome to FinApp
             </h2>
             <p className="text-sm text-zinc-400 mt-2">
@@ -137,7 +137,7 @@ export default function LoginForm() {
             <button
               type="submit"
               disabled={loading || success}
-              className="w-full h-11 relative flex items-center justify-center rounded-lg bg-gradient-to-r from-teal-500 to-emerald-500 text-sm font-bold text-black shadow-lg shadow-teal-500/20 hover:shadow-teal-500/35 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:translate-y-0 disabled:shadow-none"
+              className="w-full h-11 relative flex items-center justify-center rounded-lg bg-linear-to-r from-teal-500 to-emerald-500 text-sm font-bold text-black shadow-lg shadow-teal-500/20 hover:shadow-teal-500/35 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer transition-all duration-200 disabled:opacity-50 disabled:translate-y-0 disabled:shadow-none"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></div>
