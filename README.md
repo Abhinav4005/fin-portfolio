@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Financial Portfolio Dashboard
 
-## Getting Started
+A secure, high-performance financial web application built with **Next.js** and styled using **Tailwind CSS**. This application demonstrates proper alignment of rendering strategies (SSR, CSR, ISR) alongside robust auth handling, middleware-based route protection, and observability logs.
 
-First, run the development server:
+---
 
+## Key Features
+
+1. **Secure Session Authentication**: Dual-layer input validation (client + server), HTTP-only cookies, and session expiry check.
+2. **Server-Side Rendered (SSR) Dashboard**: Fetches current holdings dynamically on every page load from `/api/portfolio`.
+3. **Client-Side Rendered (CSR) Live Ticker**: Simulates price fluctuations every 2.5 seconds using a custom random-walk algorithm, dynamically recalculating total returns, value, and logging price actions.
+4. **Incremental Static Regeneration (ISR) News Feed**: Fetches market updates statically and regenerates in the background at most once every 30 seconds (`revalidate: 30`).
+5. **Interactive UI Accents**: Dark mode/glassmorphism theme, green/red flash indicators on ticking assets, and log feeds.
+
+---
+
+## Instructions to Run Locally
+
+### 1. Prerequisites
+Ensure you have Node.js (v18.x or v20.x+) and npm installed on your machine.
+
+### 2. Install Dependencies
+In the root directory, install the project dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Setup Environment Variables
+Copy `.env.example` to `.env.local` and verify the values:
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_APP_URL` | Base URL for server-side API fetch (dashboard SSR) | `http://localhost:3000` |
+| `AUTH_EMAIL` | Demo login email | `test@finapp.com` |
+| `AUTH_PASSWORD` | Demo login password | `123456` |
+| `TOKEN_EXPIRY_HOURS` | Session token lifetime in hours | `1` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Start Development Server
+Run the local Next.js dev server:
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+### 5. Production Build & Start
+To test the production build, static generation, and optimized routes:
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 6. Demo Credentials
+Use these credentials on the `/login` screen:
+- **Email**: `test@finapp.com`
+- **Password**: `123456`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architectural Decisions
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Project Directory Structure
+```text
+src/
+├── app/
+│   ├── (auth)/
+│   │   └── login/               # Public login page
+│   ├── (protected)/
+│   │   ├── dashboard/           # SSR dashboard page + skeleton loader
+│   │   ├── news/                # ISR news page + skeleton loader
+│   │   └── layout.tsx           # Server layout — reads cookie, passes email to Navbar
+│   ├── api/
+│   │   ├── login/               # Server-side credential validation & cookie set
+│   │   ├── logout/              # Clears HTTP-only cookie, 302 redirect to /login
+│   │   ├── news/                # Auth-guarded news JSON feed
+│   │   ├── portfolio/           # Auth-guarded portfolio JSON feed
+│   │   └── user/                # Returns email from cookie for Navbar fallback
+│   ├── globals.css              # Tailwind configuration, skeleton & animation styles
+│   ├── layout.tsx               # Root layout & Geist typography
+│   └── page.tsx                 # Root redirect to /dashboard
+├── components/
+│   ├── DashboardContainer.tsx   # CSR real-time state coordinator
+│   ├── IsrTimestamp.tsx         # Client component — formats server-stamped ISR time
+│   ├── LivePriceWidget.tsx      # Live stock tick scrolling feed
+│   ├── LoginForm.tsx            # Stateful auth form with client validation
+│   ├── Navbar.tsx               # Session-aware nav — email from SSR prop, API fallback
+│   ├── NewsFilter.tsx           # Client search, category filter & pagination
+│   ├── NewsList.tsx             # Pure news article card grid
+│   └── PortfolioTable.tsx       # Holdings table with live price flash cues
+├── lib/
+│   ├── auth.ts                  # Credential validation (env-configurable)
+│   ├── logger.ts                # Structured [INFO]/[ERROR] console logger
+│   └── token.ts                 # Base64 token encode/decode + expiry check
+├── middleware.ts                # Edge-compatible auth route guard
+├── services/
+│   ├── news.service.ts          # News data layer + category extractor
+│   └── portfolio.services.ts   # Portfolio data layer + summary calculator
+└── types/
+    ├── auth.ts                  # LoginRequest, TokenPayload, LoginResponse
+    ├── news.ts                  # NewsArticle
+    └── portfolio.ts             # PortfolioItem, PortfolioSummary
+```
